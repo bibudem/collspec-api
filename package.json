@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "API for retrieving featured items from DSpace",
   "main": "app.js",
+  "author": "Université de Montréal (Bibliothèques)",
+  "license": "MIT",
   "scripts": {
     "start": "node app.js"
   },
