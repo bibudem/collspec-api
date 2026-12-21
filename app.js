@@ -23,13 +23,6 @@ app.use(cors(corsOptions));
 
 app.use(express.json());
 
-app.use((req, res, next) => {
-    res.header('Access-Control-Allow-Origin', config.uiCollspecUrl);
-    res.header('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE');
-    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, x-correlation-id, Authorization');
-    next();
-});
-
 // Configuration des logs avec winston
 const logger = winston.createLogger({
     transports: [
@@ -71,7 +64,8 @@ app.get('/api/vedette', async (req, res) => {
 // Endpoint pour récupérer les items vedettes pour une collection ou communité donnée
 app.get('/api/vedette/:scope', async (req, res) => {
     const scope = req.params.scope;
-    const apiUrl = `${config.apiCollspecUrl}${config.vedetteScope}&scope=${scope}`;
+    //const apiUrl = `${config.apiCollspecUrl}${config.vedetteScope}&scope=${scope}`;
+    const apiUrl = `${config.apiCollspecUrl}/api/discover/search/objects?query=collspec.vedette:true&scope=${scope}`;
 
     try {
         const featuredItems = await getFeaturedItems(apiUrl, scope);
