@@ -1,42 +1,28 @@
-
 # API Collspec
 
-API Calypso est une application Express.js qui expose des endpoints pour récupérer du contenu depuis Collspec ou pour
-utiliser certaines de ses fonctionnalités.
-
-Pour l'instant, la récupération des images vedettes de Collspec
-est supportée.
-
-## Prérequis
-
-- [Node.js](https://nodejs.org/) installé sur votre machine
-- Accès à un serveur DSpace Collspec
+API Express.js qui expose les items vedettes de Collspec (DSpace) : items marqués vedette, avec les images de leur bundle `VEDETTE`.
 
 ## Installation
 
-1. Clonez le repository :
+Prérequis : [Node.js](https://nodejs.org/) et l'accès à un serveur DSpace Collspec.
 
-    ```bash
-    git clone <URL_DU_REPOSITORY>
-    ```
-
-2. Accédez au répertoire du projet :
-
-    ```bash
-    cd callspec-api
-    ```
-
-3. Installez les dépendances :
-
-    ```bash
-    npm install
-    ```
+```bash
+git clone https://github.com/bibudem/collspec-api.git
+cd collspec-api
+npm install
+```
 
 ## Configuration
 
-1. Ouvrez le fichier `config.js`.
+Dans `config.js` :
 
-2. Modifiez les variables `apiCollspecUrl` et `port` avec vos vrais données.
+| Clé              | Rôle                                                  |
+| ---------------- | ----------------------------------------------------- |
+| `apiCollspecUrl` | URL de l'API REST DSpace (ex. `http://localhost:8080/server`) |
+| `uiCollspecUrl`  | Origine autorisée par CORS (interface Collspec)        |
+| `logsRep`        | Fichier des journaux d'erreurs                         |
+
+Le port d'écoute est lu dans la variable d'environnement `PORT` (3000 par défaut).
 
 ## Démarrage
 
@@ -44,13 +30,26 @@ est supportée.
 npm start
 ```
 
-Le serveur démarrera sur le port 3000. Vous pouvez accéder aux endpoints comme suit :
+L'application exporte aussi `handler` (via `serverless-http`) pour un déploiement AWS Lambda.
 
-- [http://localhost:3000/api/vedette](http://localhost:3000/api/vedette) pour récupérer les items vedettes.
-- [http://localhost:3000/api/vedette/scope?collection_id=VOTRE_COLLECTION_ID](http://localhost:3000/api/vedette/scope?collection_id=VOTRE_COLLECTION_ID) pour récupérer les items vedettes avec le paramètre de collection_id.
+## Endpoints
 
-## Usage
+| Route                         | Réponse                                                                                  |
+| ----------------------------- | ---------------------------------------------------------------------------------------- |
+| `GET /api/vedette`            | Tous les items vedettes (`collspec.vedette:true`), dans un ordre aléatoire               |
+| `GET /api/vedette/:scope`     | Items vedettes (`collspec.vedette:true`) d'une collection ou communauté (UUID `scope`)   |
+| `GET /api/vedette/:limit/:scope` | Au plus `limit` items vedettes de collection (`collspec.vedettecoll:true`) pour `scope`, avec `totalCount` |
+| `GET /health`                 | Vérification de l'état du service                                                        |
 
-- Accédez aux endpoints avec votre navigateur ou utilisez un outil comme [Postman](https://www.postman.com/) pour tester les requêtes.
+Exemple : `http://localhost:3000/api/vedette/3/<UUID_DE_LA_COLLECTION>`
 
+## Crédits
 
+Projet des [Bibliothèques de l'Université de Montréal](https://bib.umontreal.ca).
+
+- Développé par : Natalia Jabinschi
+- Équipe responsable : DRIN
+
+## Licence
+
+[MIT](LICENSE) © Université de Montréal (Bibliothèques)
